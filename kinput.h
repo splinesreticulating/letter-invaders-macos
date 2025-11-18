@@ -17,3 +17,5 @@
 #define ORIG		0
 
 void setterm();
+int key_pressed(void);
+void redraw(void);

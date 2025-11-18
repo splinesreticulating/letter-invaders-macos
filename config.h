@@ -78,11 +78,11 @@
  */
 #define BONUSLENGTH	10
 
-/* 
+/*
  * minimum and maximum length of character strings chosen from
  * -s argument
  */
 
-#define MINSTRING	3
-#define MAXSTRING	8
+#define MINSTRING	1
+#define MAXSTRING	3
 

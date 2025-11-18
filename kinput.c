@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <signal.h>
 #include <sys/types.h>
+#include <unistd.h>
 #include "config.h"
 #ifdef __TURBOC__
 # include <stdlib.h>
@@ -40,7 +41,7 @@ int key_pressed();
 static void intrrpt();
 
 #ifndef NOJOB
-static void pause();
+static void game_pause();
 static void cont();
 #endif
 
@@ -112,7 +113,7 @@ int setting;
 #endif
 		signal(SIGTERM, die);
 #ifndef NOJOB
-		signal(SIGTSTP, pause);
+		signal(SIGTSTP, game_pause);
 		signal(SIGCONT, cont);
 #endif /* NOJOB */
 #ifdef SYSV
@@ -166,7 +167,7 @@ int setting;
  */
 
 #ifndef NOJOB
-static void pause(sig)
+static void game_pause(sig)
 int	sig;
 {
 #ifdef SYSV

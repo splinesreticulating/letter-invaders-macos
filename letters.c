@@ -20,6 +20,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
+#include <unistd.h>
 #ifdef AMIGA
 # include <math.h>
 #endif
@@ -68,8 +69,6 @@ struct s_word *searchstr(), *searchchar();
 void kill_word();
 int (*ding)();
 
-void free();
-
 #ifdef SYSV2
 long timenow();
 #endif
@@ -101,7 +100,7 @@ char *progname;
 	exit(0);
 }
 
-void main(argc, argv)
+int main(argc, argv)
 int argc;
 char *argv[];
 {

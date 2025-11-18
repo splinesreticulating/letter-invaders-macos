@@ -18,6 +18,7 @@
 # include <string.h>
 #else
 # include <pwd.h>
+# include <unistd.h>
 #endif /* AMIGA */
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -42,7 +43,7 @@ static struct score_rec high_scores[10];
 static struct stat	s_buf;
 time_t	readtime;
 
-void read_scores() {
+int read_scores(void) {
 	int		 i;
 	FILE		 *fp;
 
@@ -76,6 +77,7 @@ void read_scores() {
 	}
 
 	fclose(fp);
+	return 0;
 }
 
 int write_scores() {

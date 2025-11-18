@@ -22,12 +22,20 @@
 #  include "amitermcap.h"
 # elif __TURBOC__
 #  include <conio.h>
-# else
+# elif defined(SYSV)
 #  include <termio.h>
 # endif
 #endif
 #include <string.h>
+#include "terms.h"
 #include "term.h"
+
+#ifdef BSD
+extern int tgetent(char *, const char *);
+extern int tgetnum(const char *);
+extern int tgetflag(const char *);
+extern char *tgetstr(const char *, char **);
+#endif
 
 char	*tgoto();
 char	PC, *BC, *UP;
@@ -41,12 +49,12 @@ char     cursor_address[128];
 char     enter_standout_mode[64], exit_standout_mode[64];
 char     enter_underline_mode[64], exit_underline_mode[64];
 
-outc(c)
+int outc(int c)
 {
-	putchar(c);
+	return putchar(c);
 }
 
-bell() {
+int bell(void) {
 #ifdef __TURBOC__
 	sound(440);
 	delay(500);
@@ -54,9 +62,11 @@ bell() {
 #else
 	putp(bell_str);
 #endif
+	return 0;
 }
 
-quiet() {
+int quiet(void) {
+	return 0;
 }
 
 #ifndef __TURBOC__
@@ -69,8 +79,7 @@ int TWRAP;		/* terminal got automatic margins */
 /*
  * used to get the actual terminal control string.
  */
-opt_cap(cap, buf)
-char           *cap, *buf;
+int opt_cap(char *cap, char *buf)
 {
 	char	*tgetstr();
 
@@ -82,12 +91,12 @@ char           *cap, *buf;
  * call opt_cap to get control string.  report if the terminal lacks that
  * capability.
  */
-get_cap(cap, buf)
-char *cap, *buf;
+int get_cap(char *cap, char *buf)
 {
 	if (!opt_cap(cap, buf))
 		fprintf(stderr, "TERMCAP entry for %s has no '%s' capability\n",
 			term_name, cap);
+	return 0;
 }
 
 #endif /* __TURBOC__ */
@@ -95,7 +104,7 @@ char *cap, *buf;
 /*
  * set everythign up.  find the necessary strings to control the terminal.
  */
-init_term()
+void init_term(void)
 {
 #ifdef __TURBOC__
 	highlight(0);
@@ -157,7 +166,7 @@ init_term()
 #endif /* __TURBOC__ */
 }
 
-underline(on)
+int underline(int on)
 {
 #ifdef __TURBOC__
 	return 0;
@@ -171,7 +180,7 @@ underline(on)
 #endif /* __TURBOC__ */
 }
 
-highlight(on)
+void highlight(int on)
 {
 #ifdef __TURBOC__
 
@@ -182,10 +191,9 @@ highlight(on)
 
 #else
 	if (garbage_size)
-		return 0;
+		return;
 	if (!HAS_CAP(enter_standout_mode))
-		return 0;
+		return;
 	putp(on ? enter_standout_mode : exit_standout_mode);
 #endif /* __TURBOC__ */
-	return 1;
 }

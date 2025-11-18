@@ -7,16 +7,16 @@
 #CC = cc
 CC = gcc
 
-SYSTYPE = SYSV
+#SYSTYPE = SYSV
 #SYSTYPE = NEXT
-#SYSTYPE = BSD
+SYSTYPE = BSD
 #SYSTYPE = SYSV2
 
 # if you don't have job control add -DNOJOB to CFLAGS.
 CFLAGS = -O -D$(SYSTYPE) -DHIGHSCORES=\"$(LIBDIR)/letters.high\" \
 	-DDICTIONARY=\"$(DICTIONARY)\"
 
-LDFLAGS = -ltermcap
+LDFLAGS = -lncurses
 
 PREFIX = /usr/local
 BINDIR = $(PREFIX)/bin

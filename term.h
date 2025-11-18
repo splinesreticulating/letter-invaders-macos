@@ -25,3 +25,12 @@
 #endif
 
 #define SP ' '
+
+/* Function declarations */
+void init_term(void);
+void setterm(int);
+void highlight(int);
+int underline(int);
+int read_scores(void);
+void show_scores(void);
+void update_scores(void);

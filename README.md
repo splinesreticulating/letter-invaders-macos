@@ -48,7 +48,7 @@ The binary will be created as `letters`.
 # Run with default settings (uses system dictionary)
 ./letters
 
-# Run with 1-3 letter words dictionary
+# Run with 1-3 letter words dictionary (great for kids!)
 ./letters -dshort_words.txt
 
 # Run in quiet mode (no beeping)

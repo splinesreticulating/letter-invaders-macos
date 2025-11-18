@@ -83,6 +83,6 @@
  * -s argument
  */
 
-#define MINSTRING	1
-#define MAXSTRING	3
+#define MINSTRING	3
+#define MAXSTRING	8
 
